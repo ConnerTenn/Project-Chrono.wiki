@@ -177,3 +177,89 @@ Mux(
 ```
 
 
+# Sequences
+
+A sequence can be described using the sequence construct.
+
+```C++
+Sequencer(
+    in Clk,
+    out reg A@(Clk),
+    out reg B@(Clk),
+    out reg C@(Clk),
+    out reg D@(Clk),
+    out reg E@(Clk),
+    out Q)
+{
+
+    Q = 0;
+
+    sequence@(Clk) //Positive edge of Clk
+    {
+        //Step 1
+        A <= 1;
+        B <= 0;
+        C <= 0;
+        D <= 0;
+        E <= 0;
+
+        @(/*No condition*/); //Wait for Clk pulse
+
+        //Step 2
+        A <= 0;
+        B <= 1;
+
+        @(); //Wait for Clk pulse
+
+        //Step 3
+        B <= 0;
+        C <= 1;
+        D <= 1;
+        Q = 1;
+
+        @(); //Wait for Clk pulse
+
+        //Step 4
+        C <= 0;
+        E <= 1;
+    }
+}
+```
+
+A sequence is defined along with a clock. This clock controls the state machine, and all operations are synchronous to it.
+
+The `@` symbol specifies the condition to move onto the next state. If no condition is specified, the sequence moves to the next state on the next clock edge.
+
+The timing diagram produced by the code looks like this:
+
+```
+Step 1     2     3     4     1     
+      __    __    __    __    __   
+Clk _/  \__/  \__/  \__/  \__/  \__
+     |______     |     |     | ____
+A   UU      \_________________/    
+     |     | _____     |     |     
+B   UU______/     \________________
+     |     |     | _____     |     
+C   UU____________/     \__________
+     |     |     | ___________     
+D   UU____________/           \____
+     |     |     |     | _____     
+E   UU__________________/     \____
+     |     |     |_____|     |     
+Q   _____________/     \___________
+```
+
+Signals are shown initialized to `U` because they have no initial value so their value is unknown. Q has been given a default value of 0.
+
+In the first step all signals are initialized, with A being set high and all other signals set low.
+
+In the second step, A is set low and B is set high. The other signals remain unchanged.
+
+On the third step, B is set low, and C and D are set high. Q is also assigned high here. Q is not a register so the value of Q is only combinational. That means it is only set high during this state. Since the default is listed before, this assignment takes precedence and overrides it.
+
+On the forth step, C is set back low and E is set high. Q is not specified and therefore Q returns to the default value.
+
+At the end of the sequence, it repeats. Therefore all signals are returned to low, except for A which is set to high.
+
+

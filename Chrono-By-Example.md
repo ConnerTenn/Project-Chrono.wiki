@@ -91,3 +91,89 @@ Sel | Q
 2 | C
 3 | 0
 
+## Using if / else if, with defaults
+
+This produces the same result as before, but makes use of default overriding.
+
+```C++
+Mux(
+    in [7:0] A,
+    in [7:0] B,
+    in [7:0] C,
+    out [7:0] Q,
+    in [1:0] Sel)
+{
+    //Default to 0
+    Q = 0;
+
+    if (Sel == 0)
+    {
+        Q = A;
+    }
+    if (Sel == 1)
+    {
+        Q = B;
+    }
+    if (Sel == 2)
+    {
+        Q = C;
+    }
+}
+```
+
+Assignments later on in the code take priority (aka override) assignments earlier on. Using this, the default value of 0 can be specified at the top, and then an override can be created for each condition.
+
+This is not the recommended way to do things, but it is an intended feature and can have it's use case.
+
+## Using switch
+
+This again produces the same result as before, but the switch construct is used.
+
+```C++
+Mux(
+    in [7:0] A,
+    in [7:0] B,
+    in [7:0] C,
+    out [7:0] Q,
+    in [1:0] Sel)
+{
+    switch (Sel)
+    {
+    0: {
+        Q = A;
+    }
+    1: {
+        Q = B;
+    }
+    2: {
+        Q = C;
+    }
+    default: {
+        Q = 0;
+    }
+    }
+}
+```
+
+Fall-though is not supported like in C/C++.
+
+For single statements, the curly braces can be omitted and the code can be compacted like this:
+```C++
+Mux(
+    in [7:0] A,
+    in [7:0] B,
+    in [7:0] C,
+    out [7:0] Q,
+    in [1:0] Sel)
+{
+    switch (Sel)
+    {
+    0: Q = A;
+    1: Q = B;
+    2: Q = C;
+    default: Q = 0;
+    }
+}
+```
+
+

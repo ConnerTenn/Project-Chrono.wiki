@@ -1,4 +1,4 @@
-# First Module
+# Your First Module
 
 A module is created with the module name, followed by the input/output list, and then the code block.
 
@@ -12,9 +12,9 @@ FirstExample(
 ```
 
 Inside there are 2 signals declared. <br>
-An input named Clk, and an output named Constant.
+An input named `Clk`, and an output named Constant.
 
-The variable named constant is assigned to a value of 1;
+The variable named constant is assigned to a value of `1`;
 
 
 
@@ -33,13 +33,13 @@ Counter(
 }
 ```
 
-Here the Counter is defined as an 8 bit register (with bit 7 being the MSB and bit 0 being the LSB). The register is synchronous to the positive edge of Clk.
+Here the Counter is defined as an 8 bit register (with bit 7 being the MSB and bit 0 being the LSB). The register is synchronous to the positive edge of `Clk`.
 
 Because `Counter` is a register, the synchronous assignment operator (`<=`) must be used.
 
 At the positive edge of every clock, `Counter` will be assigned to the value of `Counter + 1`. This describes a simple counter where, where `Counter` increments ever clock pulse.
 
-Once the counter reaches it's maximum value (255), it will overflow and wrap around back to 0.
+Once the counter reaches it's maximum value (255), it will overflow and wrap around back to `0`.
 
 
 
@@ -78,7 +78,7 @@ Mux(
 }
 ```
 
-Since there are no registers, this example describes purely combinational logic. This means that the result of Q will change immediately once one of the inputs change, not synchronous to any clock.
+Since there are no registers, this example describes purely combinational logic. This means that the result of `Q` will change immediately once one of the inputs change, not synchronous to any clock.
 
 I/O signals are assumed to be wire unless otherwise specified.
 
@@ -121,7 +121,7 @@ Mux(
 }
 ```
 
-Assignments later on in the code take priority (aka override) assignments earlier on. Using this, the default value of 0 can be specified at the top, and then an override can be created for each condition.
+Assignments later on in the code take priority (aka override) assignments earlier on. Using this, the default value of `0` can be specified at the top, and then an override can be created for each condition.
 
 This is not the recommended way to do things, but it is an intended feature and can have it's use case.
 
@@ -375,17 +375,17 @@ E   UU__________________/     \____
 Q   _____________/     \___________
 ```
 
-Signals are shown initialized to `U` because they have no initial value so their value is unknown. Q has been given a default value of 0.
+Signals are shown initialized to `U` because they have no initial value so their value is unknown. `Q` has been given a default value of `0`.
 
-In the first step all signals are initialized, with A being set high and all other signals set low.
+In the first step all signals are initialized, with `A` being set `HIGH` and all other signals set `LOW`.
 
-In the second step, A is set low and B is set high. The other signals remain unchanged.
+In the second step, `A` is set `LOW` and `B` is set `HIGH`. The other signals remain unchanged.
 
-On the third step, B is set low, and C and D are set high. Q is also assigned high here. Q is not a register so the value of Q is only combinational. That means it is only set high during this state. Since the default is listed before, this assignment takes precedence and overrides it.
+On the third step, `B` is set `LOW`, and `C` and `D` are set `HIGH`. `Q` is also assigned `HIGH` here. `Q` is not a register so the value of `Q` is only combinational. That means it is only set `HIGH` during this state. Since the default is listed before, this assignment takes precedence and overrides it.
 
-On the forth step, C is set back low and E is set high. Q is not specified and therefore Q returns to the default value.
+On the forth step, `C` is set back `LOW` and `E` is set `HIGH`. `Q` is not specified and therefore `Q` returns to the default value.
 
-At the end of the sequence, it repeats. Therefore all signals are returned to low, except for A which is set to high.
+At the end of the sequence, it repeats. Therefore all signals are returned to `LOW`, except for `A` which is set to `HIGH`.
 
 
 ## Verilog Equivalent

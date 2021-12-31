@@ -139,19 +139,19 @@ Mux(
 {
     switch (Sel)
     {
-    0: {
-        Q = A;
-    }
-    1: {
-        Q = B;
-    }
-    2: {
-        Q = C;
-    }
-    default: {
-        Q = 0;
-    }
-    }
+        0: {
+            Q = A;
+        }
+        1: {
+            Q = B;
+        }
+        2: {
+            Q = C;
+        }
+        default: {
+            Q = 0;
+        }
+    } //switch
 }
 ```
 
@@ -168,10 +168,10 @@ Mux(
 {
     switch (Sel)
     {
-    0: Q = A;
-    1: Q = B;
-    2: Q = C;
-    default: Q = 0;
+        0: Q = A;
+        1: Q = B;
+        2: Q = C;
+        default: Q = 0;
     }
 }
 ```
@@ -192,6 +192,7 @@ Sequencer(
     out Q)
 {
 
+    //Default is 0
     Q = 0;
 
     sequence@(Clk) //Positive edge of Clk
@@ -215,7 +216,7 @@ Sequencer(
         B <= 0;
         C <= 1;
         D <= 1;
-        Q = 1;
+        Q = 1; //Assign to 1 during this state
 
         @(); //Wait for Clk pulse
 
@@ -265,7 +266,7 @@ At the end of the sequence, it repeats. Therefore all signals are returned to lo
 
 ## Verilog Equivalent
 
-This is the equivalent Verilog code that would produce the same output waveform.
+This is the equivalent Verilog code that would produce the same output waveform. The state machine must be created manually.
 
 ```verilog
 

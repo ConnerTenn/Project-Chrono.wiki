@@ -263,3 +263,57 @@ On the forth step, C is set back low and E is set high. Q is not specified and t
 At the end of the sequence, it repeats. Therefore all signals are returned to low, except for A which is set to high.
 
 
+## Verilog Equivalent
+
+This is the equivalent Verilog code that would produce the same output waveform.
+
+```verilog
+
+module Sequencer(
+    input Clk,
+    output reg A,
+    output reg B,
+    output reg C,
+    output reg D,
+    output reg E,
+    output Q)
+{
+    reg [1:0] state;
+
+    // Q = 1 when (state == 2), otherwise Q = 0
+    assign Q = (state == 2 ? 1 : 0);
+
+    always @(posedge Clk)
+    begin
+        state <= state + 1;
+
+        case (state)
+        0: //Step 1
+            begin
+                A <= 1;
+                B <= 0;
+                C <= 0;
+                D <= 0;
+                E <= 0;
+            end
+        1: //Step 2
+            begin
+                A <= 0;
+                B <= 1;
+            end
+        2: //Step 3
+            begin
+                B <= 0;
+                C <= 1;
+                D <= 1;
+            end
+        3: //Step 4
+            begin
+                C <= 0;
+                E <= 1;
+            end
+        endcase
+    end
+end
+
+```

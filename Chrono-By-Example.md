@@ -405,8 +405,9 @@ module Sequencer(
 {
     reg [1:0] state;
 
-    // Q = 1 when (state == 2), otherwise Q = 0
-    assign Q = (state == 2 ? 1 : 0);
+    // Q = 1 when (state == 3), otherwise Q = 0
+    //State is incremented at the same time the outputs are updated. Therefore it is 1 ahead.
+    assign Q = (state == 3 ? 1 : 0);
 
     always @(posedge Clk)
     begin

@@ -207,14 +207,20 @@ Negative values are also supported.
 -8xA1 //Hex -0xA1 (Decimal -161), of 8 bits
 ```
 
-Numbers are allowed to have underscores in their name to aid with readability.
+Numbers are allowed to have underscores within to aid with readability. However, a number cannot start with an underscore. (likewise, a variable cannot start with a number)
 All the following are equivalent.
+
 ```C++
-0x4010204C
-0x4010_204C
-0x40_10_20_4C
+0x4010204C          //Original
+0x4010_204C         //Separated into words
+0x40_10_20_4C       //Separated into bytes
 0x4010________204_C //Not recommended, but supported
 0x___401020_4C___   //Not recommended, but supported
+
+3621   //Original
+3__621 //Broken up
+3621__ //Also allowed
+_3621  //INVALID! This would be interpreted as a variable name
 ```
 
 

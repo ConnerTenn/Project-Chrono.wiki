@@ -442,3 +442,45 @@ module Sequencer(
 end
 
 ```
+
+# Sequences With Goto?
+WIP
+
+# Resets
+WIP
+
+# Module Instances
+WIP
+
+# Module Parameters
+WIP
+
+# Operators
+WIP
+
+# Bit Concatenation
+WIP
+
+# Bit Repetition
+WIP
+
+# Arrays
+WIP
+
+# Tri-State Logic
+WIP
+
+# Interfaces
+WIP
+
+# Functions
+WIP
+
+# Macros
+WIP
+
+# Generate For
+WIP
+
+# Hello World (over serial)
+WIP

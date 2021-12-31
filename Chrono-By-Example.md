@@ -355,6 +355,8 @@ A sequence is defined along with a clock. This clock controls the state machine,
 
 The `@` symbol specifies the condition to move onto the next state. If no condition is specified, the sequence moves to the next state on the next clock edge.
 
+If no wait condition after the final step is specified, it will automatically transition back to the first step on the next clock. (Equivalent to a final `@();`). If a wait condition is explicitly stated (and followed by no other code), the automatic clock will not be inserted, and the explicit condition will be used instead.
+
 The timing diagram produced by the code looks like this:
 
 ```

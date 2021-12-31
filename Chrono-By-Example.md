@@ -182,9 +182,9 @@ There are three types of numbers supported in Chrono.
 
 Each type can have any bit depth. If left unspecified it remains undefined and is as large as it needs to be.
 
-- int: An integer value.
-- uint: An unsigned integer value.
-- real: A fractional number (ie 2.5). Can only be used with parameters
+- `int`: An integer value.
+- `uint`: An unsigned integer value.
+- `real`: A fractional number (ie 2.5). Can only be used with parameters
 
 Examples of integer constants
 ```C++
@@ -226,7 +226,7 @@ _3621  //INVALID! This would be interpreted as a variable name
 
 ## Parameters
 
-Parameters by default will be assumed to be a signed int of undefined size.
+Parameters by default will be assumed to be a signed `int` of undefined size.
 
 ```C++
 param Val = 1;   //Decimal int: Undefined size
@@ -239,14 +239,14 @@ param Val = 8d10;         //decimal int: 8bits
 param Val = 32x4010_0010; //Hex int: 32bits
 ```
 
-If a fractional value is included, the parameter type will be assumed to be a real.
+If a fractional value is included, the parameter type will be assumed to be a `real`.
 
 ```C++
 param Val = 2.5;
 param Val = 194.03;
 ```
 
-Two assumed integer values when divided will produce a real.
+Two assumed integer values when divided will produce a `real`.
 ```C++
 param A = 5; //Decimal: Assumed int
 param B = 2; //Decimal: Assumed int
@@ -254,9 +254,9 @@ param B = 2; //Decimal: Assumed int
 param C = A/B; //Decimal: Assumed real
 ```
 
-When the int type is explicitly stated, the result of a division will also be an int. Therefore the result will be truncated to an int.
+When the `int` type is explicitly stated, the result of a division will also be an `int`. Therefore the result will be truncated to an `int`.
 
-Even if the parameter it is being assigned to is a real, the result will still be truncated. The integer math happens first, and then the assignment. There is no 'look ahead' being performed.
+Even if the parameter it is being assigned to is a `real`, the result will still be truncated. The integer math happens first, and then the assignment. There is no 'look ahead' being performed.
 
 In order to perform a true division of two integers, a type cast on at least one of the operands must be used. A type cast is written like a function call.
 
@@ -285,11 +285,11 @@ param [3:0] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 
 ## Wires and registers
 
-Wires and registers are assumed to be type uint, unless otherwise specified. This doesn't have any actual effect, except for comparison operators and shifts operations.
+Wires and registers are assumed to be type `uint`, unless otherwise specified. This doesn't have any actual effect, except for comparison operators and shifts operations.
 
-Wires and registers do not support type real. Only types int or uint are supported.
+Wires and registers do not support type `real`. Only types `int` or `uint` are supported.
 
-Floating point math is not supported for synthesis. If a real is multiplied with a signal, the real will be truncated, and a warning will be produced.
+Floating point math is not supported for synthesis. If a `real` is multiplied with a signal, the `real` will be truncated, and a warning will be produced.
 
 ```C++
 param A = 2.5;

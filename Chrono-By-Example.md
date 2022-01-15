@@ -490,3 +490,9 @@ WIP
 
 # Hello World (over serial)
 WIP
+
+# Signal Vectors Specified by Size only
+
+```C
+wire [8] counter; //8bit signal. Equivalent to [7:0]
+```

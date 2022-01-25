@@ -26,7 +26,7 @@ An example of how a simple counter can be created in Chrono
 ```C++
 Counter(
     in Clk,
-    out reg [7:0] Counter@(Clk))
+    out reg [8] Counter@(Clk))
 {
     Counter <= Counter + 1;
 }
@@ -50,11 +50,11 @@ A simple mux can be described using the if / else if / else structure.
 
 ```C++
 Mux(
-    in [7:0] A,
-    in [7:0] B,
-    in [7:0] C,
-    out [7:0] Q,
-    in [1:0] Sel)
+    in [8] A,
+    in [8] B,
+    in [8] C,
+    out [8] Q,
+    in [2] Sel)
 {
     if (Sel == 0)
     {
@@ -95,11 +95,11 @@ This produces the same result as before, but makes use of default overriding.
 
 ```C++
 Mux(
-    in [7:0] A,
-    in [7:0] B,
-    in [7:0] C,
-    out [7:0] Q,
-    in [1:0] Sel)
+    in [8] A,
+    in [8] B,
+    in [8] C,
+    out [8] Q,
+    in [2] Sel)
 {
     //Default to 0
     Q = 0;
@@ -129,11 +129,11 @@ This again produces the same result as before, but the switch construct is used.
 
 ```C++
 Mux(
-    in [7:0] A,
-    in [7:0] B,
-    in [7:0] C,
-    out [7:0] Q,
-    in [1:0] Sel)
+    in [8] A,
+    in [8] B,
+    in [8] C,
+    out [8] Q,
+    in [2] Sel)
 {
     switch (Sel)
     {
@@ -158,11 +158,11 @@ Fall-though is not supported like in C/C++.
 For single statements, the curly braces can be omitted and the code can be compacted like this:
 ```C++
 Mux(
-    in [7:0] A,
-    in [7:0] B,
-    in [7:0] C,
-    out [7:0] Q,
-    in [1:0] Sel)
+    in [8] A,
+    in [8] B,
+    in [8] C,
+    out [8] Q,
+    in [2] Sel)
 {
     switch (Sel)
     {
@@ -278,15 +278,45 @@ param real D = real(A)/B;
 Similar to wires and registers, parameters can also have size specifiers. The syntax is the same. If the value is larger than what can be stored, the value is truncated and a warning is produced.
 
 ```C++
-param [7:0] A = 57;    //An 8 bit integer
-param [1:0] A = 2;     //A 2 bit integer
-param [3:0] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
+param [8] A = 57;    //An 8 bit integer
+param [2] A = 2;     //A 2 bit integer
+param [4] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 ```
 
 
 <br>
 
 # Wires and registers
+
+Both wires and registers can be specified as bit vectors using the square brackets.
+
+```verilog
+wire singleSignal;
+wire [8] bitVector; //8 bit signal
+```
+
+The square brackets can also be used to index specific signals and groupings of signals;
+
+```verilog
+wire [8] data;
+wire lsb = data[0]; //Get the least significant bit
+wire upper = data[7:4]; //Bits 7 to 4 is the upper nibble of data
+```
+
+The index range can also be specified in reverse to for reversing the bit order.
+
+```verilog
+wire [8] data;
+wire [8] reversed = data[0:7]; //Reverse the data
+
+wire [8] reversed2;
+reversed2[7:0] = data[0:7]; //More explicitly stated
+wire [8] reversed3;
+reversed2[0:7] = data[0:7]; //Alternate form. Equivalent effect.
+
+wire [8] notReversed;
+reversed2[0:7] = data[0:7]; //This would not result in the bits being reversed
+```
 
 Wires and registers are assumed to be type `uint`, unless otherwise specified. This doesn't have any actual effect, except for comparison operators and shifts operations.
 
@@ -296,8 +326,8 @@ Floating point math is not supported for synthesis. If a `real` is multiplied wi
 
 ```verilog
 param A = 2.5;
-wire [31:0] B;
-reg [31:0] Q@(Clk);
+wire [32] B;
+reg [32] Q@(Clk);
 
 Q <= A * B; //A will be truncated to a signed int. Warning produced
 ```
@@ -541,12 +571,3 @@ WIP
 
 # Hello World (over serial)
 WIP
-
-
-<br>
-
-# Signal Vectors Specified by Size only
-
-```C
-wire [8] counter; //8bit signal. Equivalent to [7:0]
-```

@@ -17,7 +17,6 @@ An input named `Clk`, and an output named Constant.
 The variable named constant is assigned to a value of `1`;
 
 
-
 <br>
 
 # Counter
@@ -40,7 +39,6 @@ Because `Counter` is a register, the synchronous assignment operator (`<=`) must
 At the positive edge of every clock, `Counter` will be assigned to the value of `Counter + 1`. This describes a simple counter where, where `Counter` increments ever clock pulse.
 
 Once the counter reaches it's maximum value (255), it will overflow and wrap around back to `0`.
-
 
 
 <br>
@@ -176,6 +174,9 @@ Mux(
 }
 ```
 
+
+<br>
+
 # Literals
 
 There are three types of numbers supported in Chrono.
@@ -283,7 +284,9 @@ param [3:0] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 ```
 
 
-## Wires and registers
+<br>
+
+# Wires and registers
 
 Wires and registers are assumed to be type `uint`, unless otherwise specified. This doesn't have any actual effect, except for comparison operators and shifts operations.
 
@@ -291,7 +294,7 @@ Wires and registers do not support type `real`. Only types `int` or `uint` are s
 
 Floating point math is not supported for synthesis. If a `real` is multiplied with a signal, the `real` will be truncated, and a warning will be produced.
 
-```C++
+```verilog
 param A = 2.5;
 wire [31:0] B;
 reg [31:0] Q@(Clk);
@@ -300,12 +303,13 @@ Q <= A * B; //A will be truncated to a signed int. Warning produced
 ```
 
 
+<br>
 
 # Sequences
 
 A sequence can be described using the sequence construct.
 
-```C++
+```verilog
 Sequencer(
     in Clk,
     out reg A@(Clk),
@@ -390,6 +394,8 @@ On the forth step, `C` is set back `LOW` and `E` is set `HIGH`. `Q` is not speci
 At the end of the sequence, it repeats. Therefore all signals are returned to `LOW`, except for `A` which is set to `HIGH`.
 
 
+<br>
+
 ## Verilog Equivalent
 
 This is the equivalent Verilog code that would produce the same output waveform. The state machine must be created manually.
@@ -446,50 +452,98 @@ end
 
 ```
 
+
+<br>
+
 # Sequences With Goto?
 WIP
+
+
+<br>
 
 # Sequences With Once/Loop/Exit?
 WIP
 
+
+<br>
+
 # Resets
 WIP
+
+
+<br>
 
 # Module Instances
 WIP
 
+
+<br>
+
 # Module Parameters
 WIP
+
+
+<br>
 
 # Operators
 WIP
 
+
+<br>
+
 # Bit Concatenation
 WIP
+
+
+<br>
 
 # Bit Repetition
 WIP
 
+
+<br>
+
 # Arrays
 WIP
+
+
+<br>
 
 # Tri-State Logic
 WIP
 
+
+<br>
+
 # Interfaces
 WIP
+
+
+<br>
 
 # Functions
 WIP
 
+
+<br>
+
 # Macros
 WIP
+
+
+<br>
 
 # Generate For
 WIP
 
+
+<br>
+
 # Hello World (over serial)
 WIP
+
+
+<br>
 
 # Signal Vectors Specified by Size only
 

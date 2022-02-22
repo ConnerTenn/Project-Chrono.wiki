@@ -523,7 +523,70 @@ WIP
 <br>
 
 # Resets
-WIP
+
+Synchronous Reset
+
+```C++
+wire reset;
+
+reg flop@(Clk);
+
+if (reset)
+{
+    flop <= 0;
+}
+```
+
+Asynchronous Reset
+
+```C++
+wire reset;
+
+reg flop@(Clk);
+
+if (reset)
+{
+    flop = 0;
+}
+```
+
+
+Legal (async reset)
+
+```C++
+wire reset1;
+wire reset2;
+
+reg flop@(Clk);
+
+if (reset1)
+{
+    flop = 1;
+}
+if (reset2)
+{
+    flop = 1;
+}
+```
+
+
+Illegal
+
+```C++
+wire reset1;
+wire reset2;
+
+reg flop@(Clk);
+
+if (reset1)
+{
+    flop = 0;
+}
+if (reset2)
+{
+    flop = 1;
+}
+```
 
 
 <br>

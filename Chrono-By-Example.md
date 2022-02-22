@@ -819,9 +819,58 @@ int [9] foo(int [8] a, int [8] b)
 
 <br>
 
-# Macros
+# Meta programming
+
+## Macros
 WIP
 
+## Generate For
+
+```C++
+reg [32] mem [10];
+wire [32] sum;
+
+for (int i=0; i<10; i++) : fooGenBlock
+{
+    wire [32] accum;
+
+    if (i==0)
+    {
+        accum = mem[0];
+    }
+    else
+    {
+        accum = mem[i] + fooGenBlock[i-1].accum;
+    }
+}
+
+sum = fooGenBlock[9].accum;
+```
+
+```C++
+reg [32] mem [10];
+wire [32] sum;
+
+wire [32] accum[9];
+accum[0] = mem[0];
+for (int i=1; i<10; i++)
+{
+    accum[i] = mem[i] + accum[i-1];
+}
+sum = accum[9];
+```
+
+```C++
+reg [32] mem [10];
+wire [32] sum;
+
+wire [32] accum[9];
+for (int i=0; i<10; i++)
+{
+    accum[i] = mem[0] + (i>0 ? accum[i-1] : 0);
+}
+sum = accum[9];
+```
 
 <br>
 

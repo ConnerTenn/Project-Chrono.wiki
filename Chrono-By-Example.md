@@ -307,6 +307,26 @@ var [8] B = 2; //8 bit int
 var sum = A + B; //A+B will create 9 bit result. Therefore sum will be assumed a 9 bit int
 ```
 
+Variables can be reassigned.
+They are computed in order at runtime.
+
+```verilog
+var A = 2;
+
+wire sig1 = A; //sig1 = 2
+
+A = A+2;
+
+wire sig2 = A; //sig1 = 4
+```
+
+Variables cannot be assigned to a wire/reg.
+
+```verilog
+wire [2] sig = 3;
+var A = sig; //ILLEGAL
+```
+
 
 <br>
 

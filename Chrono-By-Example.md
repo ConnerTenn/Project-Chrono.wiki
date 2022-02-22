@@ -243,26 +243,26 @@ _3621  //INVALID! This would be interpreted as a variable name
 
 Variables by default will be assumed to be a signed `int` of undefined size.
 
-```C++
+```verilog
 var Val = 1;   //Decimal int: Undefined size
 var Val = 0x5; //Hex int: Undefined size
 ```
 
 If a size is included, the variable will inherit that size.
-```C++
+```verilog
 var Val = 8d10;         //decimal int: 8bits
 var Val = 32x4010_0010; //Hex int: 32bits
 ```
 
 If a fractional value is included, the variable type will be assumed to be a `real`.
 
-```C++
+```verilog
 var Val = 2.5;
 var Val = 194.03;
 ```
 
 Two assumed integer values when divided will produce a `real`.
-```C++
+```verilog
 var A = 5; //Decimal: Assumed int
 var B = 2; //Decimal: Assumed int
 //A/B will auto convert to real. Therefore C will be become a real storing 2.5
@@ -275,7 +275,7 @@ Even if the variable it is being assigned to is a `real`, the result will still 
 
 In order to perform a true division of two integers, a type cast on at least one of the operands must be used. A type cast is written like a function call.
 
-```C++
+```verilog
 var int A = 5; //Decimal: Explicit signed int
 var int B = 2; //Decimal: Explicit signed int
 
@@ -291,17 +291,16 @@ var real D = real(A)/B;
 
 Similar to wires and registers, variable can also have size specifiers. The syntax is the same. If the value is larger than what can be stored, the value is truncated and a warning is produced.
 
-```C++
+```verilog
 var [8] A = 57;    //An 8 bit integer
 var [2] A = 2;     //A 2 bit integer
 var [4] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 ```
 
-
 Operands automatically generate types sized to hold the result.
 For example, 8 bit addition generates a 9 bit resultant.
 
-```C++
+```verilog
 var [8] A = 5; //8 bit int
 var [8] B = 2; //8 bit int
 

@@ -40,6 +40,20 @@ At the positive edge of every clock, `Counter` will be assigned to the value of 
 
 Once the counter reaches it's maximum value (255), it will overflow and wrap around back to `0`.
 
+## Veriog Equivalent
+An example of what the equivalent code would look like in Verilog
+```verilog
+module Counter(
+    input Clk,
+    output reg [7:0] Counter)
+{
+    always @(posedge Clk)
+    begin
+        Counter <= Counter + 1;
+    end
+}
+```
+
 
 <br>
 

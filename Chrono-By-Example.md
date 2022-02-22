@@ -298,6 +298,17 @@ param [4] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 ```
 
 
+Operands automatically generate types sized to hold the result.
+For example, 8 bit addition generates a 9 bit resultant.
+
+```C++
+param [8] A = 5; //8 bit int
+param [8] B = 2; //8 bit int
+
+param sum = A + B; //A+B will create 9 bit result. Therefore sum will be assumed a 9 bit int
+```
+
+
 <br>
 
 # Wires and registers

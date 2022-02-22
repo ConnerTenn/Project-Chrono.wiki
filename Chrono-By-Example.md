@@ -554,7 +554,63 @@ WIP
 <br>
 
 # Tri-State Logic
-WIP
+
+tri keyword to indicate signal is meant to have multiple drivers. (Loosens multiple drivers warning check)
+
+```C++
+wire drive;
+wire value;
+tri tristate;
+
+tristate = 1bZ;
+
+if (drive)
+{
+    tristate = value;
+}
+
+```
+
+```C++
+wire drive;
+wire value;
+tri tristate;
+
+tristate = value;
+
+if (!drive)
+{
+    tristate = 1bZ;
+}
+```
+
+```C++
+wire drive;
+wire next
+tri reg tristate@(Clk);
+
+tristate <= next;
+
+if (!drive)
+{
+    tristate = 1bZ;
+}
+```
+
+```C++
+wire drive;
+wire next
+tri reg tristate@(Clk);
+
+tristate <= next;
+
+tristate = 1bZ;
+
+if (drive)
+{
+    tristate = tristate; //Override the 1bZ with default behavior. (Strange syntax)
+}
+```
 
 
 <br>

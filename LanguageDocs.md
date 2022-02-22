@@ -45,6 +45,9 @@ This indicates an unsigned integer data type. Any negative integer will get inte
 ### real
 Reals store decimal values. These are only able to be used with [parameters](#Parameters)
 
+### fixed
+Fixed point values
+
 ---
 ## Literals
 

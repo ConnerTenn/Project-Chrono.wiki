@@ -199,7 +199,7 @@ Each type can have any bit depth. If left unspecified it remains undefined and i
 
 - `int`: An integer value.
 - `uint`: An unsigned integer value.
-- `real`: A fractional number (ie 2.5). Can only be used with parameters
+- `real`: A fractional number (ie 2.5). Can only be used with variables
 
 Examples of integer constants
 ```C++
@@ -239,62 +239,62 @@ _3621  //INVALID! This would be interpreted as a variable name
 ```
 
 
-## Parameters
+## Variables
 
-Parameters by default will be assumed to be a signed `int` of undefined size.
+Variables by default will be assumed to be a signed `int` of undefined size.
 
 ```C++
-param Val = 1;   //Decimal int: Undefined size
-param Val = 0x5; //Hex int: Undefined size
+var Val = 1;   //Decimal int: Undefined size
+var Val = 0x5; //Hex int: Undefined size
 ```
 
-If a size is included, the parameter will inherit that size.
+If a size is included, the variable will inherit that size.
 ```C++
-param Val = 8d10;         //decimal int: 8bits
-param Val = 32x4010_0010; //Hex int: 32bits
+var Val = 8d10;         //decimal int: 8bits
+var Val = 32x4010_0010; //Hex int: 32bits
 ```
 
-If a fractional value is included, the parameter type will be assumed to be a `real`.
+If a fractional value is included, the variable type will be assumed to be a `real`.
 
 ```C++
-param Val = 2.5;
-param Val = 194.03;
+var Val = 2.5;
+var Val = 194.03;
 ```
 
 Two assumed integer values when divided will produce a `real`.
 ```C++
-param A = 5; //Decimal: Assumed int
-param B = 2; //Decimal: Assumed int
+var A = 5; //Decimal: Assumed int
+var B = 2; //Decimal: Assumed int
 //A/B will auto convert to real. Therefore C will be become a real storing 2.5
-param C = A/B; //Decimal: Assumed real
+var C = A/B; //Decimal: Assumed real
 ```
 
 When the `int` type is explicitly stated, the result of a division will also be an `int`. Therefore the result will be truncated to an `int`.
 
-Even if the parameter it is being assigned to is a `real`, the result will still be truncated. The integer math happens first, and then the assignment. There is no 'look ahead' being performed.
+Even if the variable it is being assigned to is a `real`, the result will still be truncated. The integer math happens first, and then the assignment. There is no 'look ahead' being performed.
 
 In order to perform a true division of two integers, a type cast on at least one of the operands must be used. A type cast is written like a function call.
 
 ```C++
-param int A = 5; //Decimal: Explicit signed int
-param int B = 2; //Decimal: Explicit signed int
+var int A = 5; //Decimal: Explicit signed int
+var int B = 2; //Decimal: Explicit signed int
 
 //A and B are both ints, so A/B will preform integer math. Therefore C will be become an int
-param C = A/B; //Decimal: Assumed int
+var C = A/B; //Decimal: Assumed int
 
 //D is a real, but the result of A/B is an int. Therefore D will be a real storring 2.0
-param real D = A/B;
+var real D = A/B;
 
 //This will give the expected result of 2.5
-param real D = real(A)/B;
+var real D = real(A)/B;
 ```
 
-Similar to wires and registers, parameters can also have size specifiers. The syntax is the same. If the value is larger than what can be stored, the value is truncated and a warning is produced.
+Similar to wires and registers, variable can also have size specifiers. The syntax is the same. If the value is larger than what can be stored, the value is truncated and a warning is produced.
 
 ```C++
-param [8] A = 57;    //An 8 bit integer
-param [2] A = 2;     //A 2 bit integer
-param [4] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
+var [8] A = 57;    //An 8 bit integer
+var [2] A = 2;     //A 2 bit integer
+var [4] A = 0x15;  //A 4 bit integer (truncated to 0x5). Warning produced.
 ```
 
 
@@ -302,10 +302,10 @@ Operands automatically generate types sized to hold the result.
 For example, 8 bit addition generates a 9 bit resultant.
 
 ```C++
-param [8] A = 5; //8 bit int
-param [8] B = 2; //8 bit int
+var [8] A = 5; //8 bit int
+var [8] B = 2; //8 bit int
 
-param sum = A + B; //A+B will create 9 bit result. Therefore sum will be assumed a 9 bit int
+var sum = A + B; //A+B will create 9 bit result. Therefore sum will be assumed a 9 bit int
 ```
 
 
@@ -350,7 +350,7 @@ Wires and registers do not support type `real`. Only types `int` or `uint` are s
 Floating point math is not supported for synthesis. If a `real` is multiplied with a signal, the `real` will be truncated, and a warning will be produced.
 
 ```verilog
-param A = 2.5;
+var A = 2.5;
 wire [32] B;
 reg [32] Q@(Clk);
 

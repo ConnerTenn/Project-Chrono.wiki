@@ -482,38 +482,38 @@ WIP
 
 Between 2 signals
 
-Symbol | Function
--|-
+Symbol | Function | Result Size (operands of size A,B..)
+-|-|-
 Standard |
-`+` | Addition
-`-` | Subtraction
-`*` | Multiplication
-`/` | Division **(`Not Supported`)**
-`<<` | Left shift
-`>>` | Right shift (signed/unsigned)
-`<<<` | Barral left shift
-`>>>` | Barral right shift
+`+` | Addition | max(A,B)+1
+`-` | Subtraction | max(A,B)
+`*` | Multiplication | ceil(log2( (A\**2-1) * (B\**2-1) ))
+`/` | Division **(`Not Supported`)** | *`NA`*
+`<<` | Left shift | max(A,2**B)
+`>>` | Right shift (signed/unsigned) | A
+`<<<` | Barrel left shift | A
+`>>>` | Barrel right shift | A
 Comparison |
-`>` | Greater than
-`<` | Less than
-`>=` | Greater than or equal
-`<=` | Greater than or equal
-`==` | Greater than or equal
+`>` | Greater than | 1
+`<` | Less than | 1
+`>=` | Greater than or equal | 1
+`<=` | Greater than or equal | 1
+`==` | Greater than or equal | 1
 Logical |
-`&&` | Logical AND
-`\|\|` | Logical OR
-`^^` | Logical XOR
-`!` | Logical NOT
+`&&` | Logical AND | max(A,B)
+`\|\|` | Logical OR | max(A,B)
+`^^` | Logical XOR | max(A,B)
+`!` | Logical NOT | A
 Bitwise |
-`&` | Bitwise AND (Can be written in unary form for AND between bits)
-`\|` | Bitwise OR (Can be written in unary form for OR between bits)
-`^` | Bitwise XOR  (Can be written in unary form for XOR between bits)
-`~` | Bitwise negate
+`&` | Bitwise AND (Can be written in unary form for AND between bits) | max(A,B)
+`\|` | Bitwise OR (Can be written in unary form for OR between bits) | max(A,B)
+`^` | Bitwise XOR  (Can be written in unary form for XOR between bits) | max(A,B)
+`~` | Bitwise negate | A
 Ternary |
-`?` `:` | Conditional
+`?` `:` | Conditional | max(A,B)
 Assignment |
-`=` | Wire assignment
-`<=` | Wire assignment
+`=` | Wire assignment | A
+`<=` | Wire assignment | A
 
 
 

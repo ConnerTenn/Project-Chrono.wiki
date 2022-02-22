@@ -1,92 +1,6 @@
 
 # WORK IN PROGRESS
 
-## Sequences With Goto?
-```C++
-sequence@(Clk) //Positive edge of Clk
-{
-State1:
-    A <= 1;
-    B <= 0;
-    C <= 0;
-    D <= 0;
-    E <= 0;
-
-    @(); //Wait for Clk pulse
-
-State2:
-    A <= 0;
-    B <= 1;
-
-    @(cond1) goto State1;
-    @(cond2) goto State4;
-
-State3:
-    B <= 0;
-    C <= 1;
-    D <= 1;
-    Q = 1; //Assign to 1 during this state
-
-    @(cond1) goto State1;
-    @(cond2) goto State2;
-    @(); //Default transition on next clock
-
-State4:
-    C <= 0;
-    E <= 1;
-}
-```
-
-
-<br>
-
-## Sequences With Goto?
-```C++
-sequence@(Clk) //Positive edge of Clk
-{
-@State1:
-    A <= 1;
-    B <= 0;
-    C <= 0;
-    D <= 0;
-    E <= 0;
-
-    goto State2; //Wait for Clk pulse
-
-@State2:
-    A <= 0;
-    B <= 1;
-
-    if (cond1) { goto State1; }
-    if (cond2) { goto State4; }
-
-@State3:
-    B <= 0;
-    C <= 1;
-    D <= 1;
-    Q = 1; //Assign to 1 during this state
-
-    goto State4; //Default transition on next clock. Must be placed due to overriding rule
-    if (cond1) { goto State1; }
-    if (cond2) { goto State2; }
-
-@State4
-    C <= 0;
-    E <= 1;
-
-    goto State1;
-}
-```
-
-
-<br>
-
-## Sequences With Once/Loop/Exit?
-WIP
-
-
-<br>
-
 ## Sequences
 
 A sequence can be described using the sequence construct.
@@ -233,4 +147,235 @@ module Sequencer(
 end
 
 ```
+
+
+<br>
+
+## AXI Bus
+
+```C++
+wire [4] burstLen;
+wire [32] addr;
+wire [32] data [8];
+
+wire transfer;
+
+sequence@(Clk)
+{
+    @(transfer);
+
+    AWaddr <= addr;
+    AWvalid <= 1;
+    AWlen <= burstLen-1;
+
+    //Fork to handle address and data asynchronously
+    fork
+    {
+        //Write Address
+        @(AWready);
+        AWaddr <= 32x00000000;
+        AWvalid <= 0;
+    }
+    //Write Data
+    {
+        @();
+        for (int i=0; i<burstLen; i++)
+        {
+            //Post data
+            Wdata <= data[i];
+            Wvalid <= 1;
+            //Assert last on last transfer
+            if (i==burstLen-1) { Wlast <= 1; }
+
+            //Wait for acknowledge and loop around for next transfer
+            @(Wready);
+        }
+        //Reset signals
+        Wdata <= 32x00000000;
+        Wvalid <= 0;
+        Wlast <= 0;
+    }
+    join;
+
+    Bready <= 1;
+
+    //Write Response
+    @(Bvalid);
+    Bready <= 0;
+}
+```
+
+
+<br>
+
+## AXI Bus
+
+```C++
+wire [4] burstLen;
+wire [32] addr;
+wire [32] data [8];
+
+wire transfer;
+reg addrDone;
+reg dataDone;
+reg sync;
+
+
+sequence@(Clk)
+{
+    sync <= 1;
+
+    @(transfer);
+
+    AWaddr <= addr;
+    AWvalid <= 1;
+    AWlen <= burstLen-1;
+
+    sync <= 0; //Signal to begin address and data
+
+    //Wait for address and data to complete
+    @(addrDone && dataDone);
+    sync <= 1;
+
+    Bready <= 1;
+
+    //Write Response
+    @(Bvalid);
+    Bready <= 0;
+}
+
+sequence@(Clk)
+{
+    addrDone <= 0;
+
+    @(!sync && AWready);
+
+    //Write Address
+    AWaddr <= 32x00000000;
+    AWvalid <= 0;
+
+    //Signal sync
+    addrDone <= 1;
+
+    //Wait for sync
+    @(sync);
+}
+
+sequence@(Clk)
+{
+    dataDone <= 0;
+
+    @(!sync);
+
+    //Write Data
+    for (int i=0; i<burstLen; i++)
+    {
+        //Post data
+        Wdata <= data[i];
+        Wvalid <= 1;
+        //Assert last on last transfer
+        if (i==burstLen-1) { Wlast <= 1; }
+
+        //Wait for acknowledge and loop around for next transfer
+        @(Wready);
+    }
+    //Reset signals
+    Wdata <= 32x00000000;
+    Wvalid <= 0;
+    Wlast <= 0;
+
+    //Signal sync
+    dataDone <= 1;
+
+    //Wait for sync
+    @(sync);
+}
+```
+
+
+</br>
+
+## Sequences With Goto?
+```C++
+sequence@(Clk) //Positive edge of Clk
+{
+State1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+    @(); //Wait for Clk pulse
+
+State2:
+    A <= 0;
+    B <= 1;
+
+    @(cond1) goto State1;
+    @(cond2) goto State4;
+
+State3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+    Q = 1; //Assign to 1 during this state
+
+    @(cond1) goto State1;
+    @(cond2) goto State2;
+    @(); //Default transition on next clock
+
+State4:
+    C <= 0;
+    E <= 1;
+}
+```
+
+
+<br>
+
+## Sequences With Goto?
+```C++
+sequence@(Clk) //Positive edge of Clk
+{
+@State1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+    goto State2; //Wait for Clk pulse
+
+@State2:
+    A <= 0;
+    B <= 1;
+
+    if (cond1) { goto State1; }
+    if (cond2) { goto State4; }
+
+@State3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+    Q = 1; //Assign to 1 during this state
+
+    goto State4; //Default transition on next clock. Must be placed due to overriding rule
+    if (cond1) { goto State1; }
+    if (cond2) { goto State2; }
+
+@State4
+    C <= 0;
+    E <= 1;
+
+    goto State1;
+}
+```
+
+
+<br>
+
+## Sequences With Once/Loop/Exit?
+WIP
+
 

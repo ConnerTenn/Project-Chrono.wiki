@@ -579,6 +579,24 @@ if (reset2)
 
 <br>
 
+# Latches
+
+The default value of a latch is it's previous value.
+
+```C++
+wire value;
+wire gate;
+latch savedSig;
+
+if (gate)
+{
+    savedSig = value;
+}
+```
+
+
+<br>
+
 # Module Instances
 WIP
 

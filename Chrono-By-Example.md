@@ -530,7 +530,43 @@ WIP
 <br>
 
 # Operators
-WIP
+
+Between 2 signals
+
+Symbol | Function
+-|-
+Standard |
+`+` | Addition
+`-` | Subtraction
+`*` | Multiplication
+`/` | Division **(`Not Supported`)**
+`<<` | Left shift
+`>>` | Right shift (signed/unsigned)
+`<<<` | Barral left shift
+`>>>` | Barral right shift
+Comparison |
+`>` | Greater than
+`<` | Less than
+`>=` | Greater than or equal
+`<=` | Greater than or equal
+`==` | Greater than or equal
+Logical |
+`&&` | Logical AND
+`\|\|` | Logical OR
+`^^` | Logical XOR
+`!` | Logical NOT
+Bitwise |
+`&` | Bitwise AND (Can be written in unary form for AND between bits)
+`\|` | Bitwise OR (Can be written in unary form for OR between bits)
+`^` | Bitwise XOR  (Can be written in unary form for XOR between bits)
+`~` | Bitwise negate
+Ternary |
+`?` `:` | Conditional
+Assignment |
+`=` | Wire assignment
+`<=` | Wire assignment
+
+
 
 
 <br>

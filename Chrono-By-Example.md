@@ -795,19 +795,18 @@ There must be only one driver for each element (excluding tristate signals).
 
 # Functions
 
-
-```C++
-int foo(int a, int b)
+```verilog
+var foo(var a, var b)
 {
-    return a + b
+    return a + b;
 }
 ```
 
 Two 8 bit numbers sum to create a 9 bit result
-```C++
-int [9] foo(int [8] a, int [8] b)
+```verilog
+var [9] foo(var [8] a, var [8] b)
 {
-    return a + b
+    return a + b;
 }
 ```
 
@@ -830,7 +829,7 @@ WIP
 reg [32] mem [10];
 wire [32] sum;
 
-for (int i=0; i<10; i++) : fooGenBlock
+for (var i=0; i<10; i++) : loopGen
 {
     wire [32] accum;
 
@@ -840,11 +839,11 @@ for (int i=0; i<10; i++) : fooGenBlock
     }
     else
     {
-        accum = mem[i] + fooGenBlock[i-1].accum;
+        accum = mem[i] + loopGen[i-1].accum;
     }
 }
 
-sum = fooGenBlock[9].accum;
+sum = loopGen[9].accum;
 ```
 
 ```C++
@@ -853,7 +852,7 @@ wire [32] sum;
 
 wire [32] accum[9];
 accum[0] = mem[0];
-for (int i=1; i<10; i++)
+for (var i=1; i<10; i++)
 {
     accum[i] = mem[i] + accum[i-1];
 }
@@ -865,7 +864,7 @@ reg [32] mem [10];
 wire [32] sum;
 
 wire [32] accum[9];
-for (int i=0; i<10; i++)
+for (var i=0; i<10; i++)
 {
     accum[i] = mem[0] + (i>0 ? accum[i-1] : 0);
 }

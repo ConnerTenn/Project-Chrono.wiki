@@ -794,7 +794,27 @@ There must be only one driver for each element (excluding tristate signals).
 <br>
 
 # Functions
-WIP
+
+
+```C++
+int foo(int a, int b)
+{
+    return a + b
+}
+```
+
+Two 8 bit numbers sum to create a 9 bit result
+```C++
+int [9] foo(int [8] a, int [8] b)
+{
+    return a + b
+}
+```
+
+
+<br>
+
+# Enums
 
 
 <br>

@@ -26,8 +26,12 @@ The default type of a wire is a [uint](#uint)
 ### reg
 The default type of a reg is a [uint](#uint)
 
+### tri
+A tristate wire signal.
+The default type of a tri is a [uint](#uint)
+
 ### Slices
-Eacgh
+Signals can be bit-vectors/slices of various sizes.
 
 ---
 ## Types

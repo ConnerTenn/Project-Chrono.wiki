@@ -179,7 +179,7 @@ sequence@(Clk)
     //Write Data
     {
         @();
-        for (int i=0; i<burstLen; i++)
+        for (int i=0; i<burstLen; i++) //int? reg? var?
         {
             //Post data
             Wdata <= data[i];
@@ -295,7 +295,7 @@ sequence@(Clk)
 
 </br>
 
-## Sequences With Goto?
+## State machine
 ```C++
 sequence@(Clk) //Positive edge of Clk
 {
@@ -334,7 +334,7 @@ State4:
 
 <br>
 
-## Sequences With Goto?
+## State machine
 ```C++
 sequence@(Clk) //Positive edge of Clk
 {
@@ -369,6 +369,70 @@ sequence@(Clk) //Positive edge of Clk
     E <= 1;
 
     goto State1;
+}
+```
+
+
+</br>
+
+## State machine (Manual)
+```C++
+reg [3] state@(Clk);
+wire [3] nextState;
+
+state <= nextState;
+
+Q = 0;
+
+//Next state & Combinational
+switch (state)
+{
+0:
+    nextState = 1;
+
+1:
+    nextState = 2;
+
+2:
+    nextState = 2;
+    if (cond1) { nextState = 1; }
+    if (cond2) { nextState = 3; }
+
+3:
+    Q = 1; //Assign to 1 during this state
+
+    nextState = 4;
+    if (cond1) { nextState = 1; }
+    if (cond2) { nextState = 2; }
+
+4:
+    nextState = 1;
+}
+
+switch (nextState)
+{
+0:
+    //Nothing
+
+1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+2:
+    A <= 0;
+    B <= 1;
+
+3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+
+4:
+    C <= 0;
+    E <= 1;
 }
 ```
 

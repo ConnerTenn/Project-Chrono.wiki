@@ -572,19 +572,65 @@ Assignment |
 <br>
 
 # Bit Concatenation
-WIP
+
+```C++
+wire bit;
+wire [4] nibble;
+wire [8] concatenated = [nibble, 2d3, bit, 1b1];
+```
+
+```C++
+wire [8] argA;
+wire [8] argB;
+
+wire sum;
+wire carry;
+
+[carry, sum] = argA + argB;
+```
 
 
 <br>
 
 # Bit Repetition
-WIP
+
+```C++
+wire bit;
+wire [8] extended = 8*[bit];
+wire [8] equivalent = [bit, bit, bit, bit, bit, bit, bit, bit];
+```
+
+```C++
+wire bitA;
+wire bitB;
+wire [8] extended = 2*[2*[bitA], 2*[bitB]];
+wire [8] equivalent = [bitA, bitA, bitB, bitB, bitA, bitA, bitB, bitB];
+```
 
 
 <br>
 
 # Arrays
-WIP
+
+Declaration
+```C++
+reg [8] array [8];
+```
+
+Initialization
+```C++
+wire bit;
+reg [8] array [8] = {
+        8d10,
+        8x2A,
+        3*[bit],
+        8d4,
+        8d5,
+        8d6,
+        8d7,
+        8d8
+    };
+```
 
 
 <br>

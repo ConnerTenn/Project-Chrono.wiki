@@ -777,8 +777,18 @@ if (drive)
 
 <br>
 
-# Interfaces
-WIP
+# Interfaces/Structs
+
+```C++
+struct MyStruct
+{
+    wire A;
+    wire B;
+    reg C;
+}
+```
+
+There must be only one driver for each element (excluding tristate signals).
 
 
 <br>

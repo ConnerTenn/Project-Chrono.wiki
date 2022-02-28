@@ -169,7 +169,7 @@ Mux(
 
 Fall-though is not supported like in C/C++.
 
-For single statements, the curly braces can be omitted and the code can be compacted like this:
+The curly braces can be omitted and the code can be compacted like this:
 ```C++
 Mux(
     in [8] A,

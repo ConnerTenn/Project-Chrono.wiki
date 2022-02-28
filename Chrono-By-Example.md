@@ -467,7 +467,42 @@ if (gate)
 <br>
 
 # Module Instances
-WIP
+
+```C++
+Adder(in [8] a, in [8] b, out [8] sum, out carry)
+{
+    [carry, sum] = a + b;
+}
+
+Xor(in [8] a, in [8] b, out [8] result)
+{
+    result = a ^ b;
+}
+
+ALU(in [8] a, in [8] b, out [8] result, out carry, in [2] operation)
+{
+    Adder add();
+    Xor xor();
+
+    add.a = a;
+    add.b = b;
+    xor.a = a;
+    xor.b = b;
+
+    result = 0;
+    carry = 0;
+
+    if (operation==1)
+    {
+        result = add.sum;
+        carry = add.carry;
+    }
+    else if (operation==2)
+    {
+        result = xor.result;
+    }
+}
+```
 
 
 <br>

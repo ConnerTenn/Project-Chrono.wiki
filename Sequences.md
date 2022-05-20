@@ -443,3 +443,106 @@ switch (nextState)
 WIP
 
 
+
+<br>
+
+## Sequences
+
+```verilog
+sequence@(Clk)
+{
+    sig1 <= 0;
+    sig2 <= 0;
+
+    @(cond1);
+
+    once
+    {
+        sig1 <= sig1 + 1;
+    }
+    sig2 <= sig2 + 1;
+
+    @(cond2);
+}
+```
+
+
+<br>
+
+## Sequences
+
+```verilog
+sequence@(Clk)
+{
+Init:
+    A <= 0;
+    B <= 0;
+    C <= 0;
+
+    @(cond1);
+
+State1:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond2) goto Init,
+    @(cond3);
+
+State2:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond4) goto Init,
+    @(cond5) goto State1,
+    @(false);
+
+State3:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond6);
+}
+```
+
+```verilog
+sequence@(Clk)
+{
+Init:
+    A <= 0;
+    B <= 0;
+    C <= 0;
+
+    @(cond1);
+
+State1:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    if (cond2)
+    {
+        goto Init;
+    }
+    @(cond3); //What happens if omitted?
+
+State2:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    if (cond4) { goto Init; }
+    if (cond5) { goto State1; }
+    goto State2; //Overriding?
+
+State3:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond6);
+}
+```
+

@@ -1,3 +1,8 @@
+
+# Ideas
+Rename wire to sig?
+
+
 # Your First Module
 
 A module is created with the module name, followed by the input/output list, and then the code block.
@@ -718,14 +723,91 @@ var [9] foo(var [8] a, var [8] b)
 <br>
 
 # Enums
+```
+enum ControlStates
+{
+    IDLE = 0,
+    ERROR, //1
+    BUSY = 4,
+    COMPLETE, //5
+};
+```
 
 
 <br>
 
 # Meta programming
 
-## Macros
-WIP
+## Macros Ish? Tasks?
+```verilog
+task Add(A, B, R) //Untyped? Function like macros?
+{
+    R = A + B;
+}
+
+task Sub(A, B, R)
+{
+    R = A - B;
+}
+
+task Mul(A, B, R)
+{
+    R = A * B;
+}
+
+task Div(A, B, R)
+{
+    R = A / B;
+}
+
+ALU(in [8] A, in [8] B, in [2] Func, out [8] Res)
+{
+    switch (Func)
+    {
+    0: Add(A, B, Res);
+    1: Sub(A, B, Res);
+    2: Mul(A, B, Res);
+    3: Div(A, B, Res);
+    }
+}
+```
+
+```c++
+task AluMod(Name, Code)
+{
+    Name(in [8] A, in [8] B, out [8] Res)
+    {
+        Code
+    }
+}
+
+AluMod(Adder,
+{
+    Res = A + B;
+});
+
+AluMod(Subtractor,
+{
+    Res = A - B;
+});
+
+ALU(in [8] A, in [8] B, in [2] Func, out [8] Res)
+{
+    Adder add();
+    add.A = A;
+    add.B = B;
+
+    Subtractor sub();
+    sub.A = A;
+    sub.B = B;
+
+    switch (Func)
+    {
+    0: Res = add.Res;
+    1: Res = sub.Res;
+    }
+}
+```
 
 ## Generate For
 
@@ -784,4 +866,10 @@ WIP
 <br>
 
 # Fixed point?
-WIP
+```C++
+wire [8.4] fixedPoint; //8 bits of integer, plus 4 bits of fractional
+
+wire [3.2] slice = fixedPoint[2:.2] //Take slice of fixed point
+```
+
+

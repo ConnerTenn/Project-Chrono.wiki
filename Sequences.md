@@ -3,6 +3,50 @@
 
 ## Sequences
 
+```C++
+SequenceExample(
+    in Clk,
+    out reg [4] A@(Clk) = 0,
+    out reg [4] B@(Clk) = 9)
+{
+    @(Clk)
+    {
+        A <= 1;
+        A <= 2;
+
+        //parallel
+        {
+            A <= 3;
+            B <= 5;
+        }
+
+        //parallel
+        {
+            @(clk)
+            {
+                A <= 4;
+                A <= 5;
+            }
+            B <= B + 1;
+        }
+
+        A <= 0;
+        B <= 0;
+    }
+}
+
+//     __    __    __    __    __    __    __    __  
+//Clk /  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \_
+//A   0     1     2     3     4     5     0          
+//B   9                 5     6     7           0    
+
+```
+
+
+
+
+## Sequences
+
 A sequence can be described using the sequence construct.
 
 ```verilog

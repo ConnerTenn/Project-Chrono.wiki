@@ -1,91 +1,100 @@
 
 # WORK IN PROGRESS
 
-## Sequences With Goto?
+## Sequences
+
 ```C++
-sequence@(Clk) //Positive edge of Clk
+SequenceExample(
+    in Clk,
+    out reg [4] A@(Clk) = 0,
+    out reg [4] B@(Clk) = 9)
 {
-State1:
-    A <= 1;
-    B <= 0;
-    C <= 0;
-    D <= 0;
-    E <= 0;
+    @(Clk)
+    {
+        A <= 1;
+        A <= 2;
 
-    @(); //Wait for Clk pulse
+        //parallel
+        {
+            A <= 3;
+            B <= 5;
+        }
 
-State2:
-    A <= 0;
-    B <= 1;
+        //parallel
+        {
+            @(clk)
+            {
+                A <= 4;
+                A <= 5;
+            }
+            B <= B + 1;
+        }
 
-    @(cond1) goto State1;
-    @(cond2) goto State4;
-
-State3:
-    B <= 0;
-    C <= 1;
-    D <= 1;
-    Q = 1; //Assign to 1 during this state
-
-    @(cond1) goto State1;
-    @(cond2) goto State2;
-    @(); //Default transition on next clock
-
-State4:
-    C <= 0;
-    E <= 1;
+        A <= 0;
+        B <= 0;
+    }
 }
+
+//           __    __    __    __    __    __    __  
+//Clk ______/  \__/  \__/  \__/  \__/  \__/  \__/  \_
+//A   0     1     2     3     4     5     0          
+//B   9                 5     6     7           0    
+
 ```
 
 
-<br>
-
-## Sequences With Goto?
 ```C++
-sequence@(Clk) //Positive edge of Clk
+SequenceExample(
+    in Clk,
+    out reg A@(Clk) = 0,
+    out reg B@(Clk) = 0,
+    out reg C@(Clk) = 0,
+    out reg [8] D@(Clk) = 0)
 {
-@State1:
-    A <= 1;
-    B <= 0;
-    C <= 0;
-    D <= 0;
-    E <= 0;
+    reg [4] counter@(Clk) = 0;
 
-    goto State2; //Wait for Clk pulse
+    counter <= counter+1;
 
-@State2:
-    A <= 0;
-    B <= 1;
+    @(Clk)
+    {
+        {A <= 1; B <= 1;}
 
-    if (cond1) { goto State1; }
-    if (cond2) { goto State4; }
+        @(counter==3);
 
-@State3:
-    B <= 0;
-    C <= 1;
-    D <= 1;
-    Q = 1; //Assign to 1 during this state
+        {A<=0; C<=1}
 
-    goto State4; //Default transition on next clock. Must be placed due to overriding rule
-    if (cond1) { goto State1; }
-    if (cond2) { goto State2; }
+        @(counter==6)
+        {
+            B <= 0;
+            C <= 0;
+        }
 
-@State4
-    C <= 0;
-    E <= 1;
+        A <= 1;
 
-    goto State1;
+        {
+            D <= D+1;
+            @(counter==11)
+            {
+                D <= 0;
+            }
+        }
+
+        A <= 0;
+    }
 }
+
+//               __    __    __    __    __    __    __    __    __    __    __    __  
+//Clk     ______/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \_
+//counter |0    |1    |2    |3    |4    |5    |6    |7    |8    |9    |10   |11   |12  
+//A       |0    |1                |0                |1                            |1   
+//B       |0    |1                            |0                                       
+//C       |0                      |1          |0                                       
+//D       |0                                              |1    |2    |3    |0         
+
 ```
 
 
-<br>
 
-## Sequences With Once/Loop/Exit?
-WIP
-
-
-<br>
 
 ## Sequences
 
@@ -232,5 +241,403 @@ module Sequencer(
     end
 end
 
+```
+
+
+<br>
+
+## AXI Bus
+
+```C++
+wire [4] burstLen;
+wire [32] addr;
+wire [32] data [8];
+
+wire transfer;
+
+sequence@(Clk)
+{
+    @(transfer);
+
+    AWaddr <= addr;
+    AWvalid <= 1;
+    AWlen <= burstLen-1;
+
+    //Fork to handle address and data asynchronously
+    fork
+    {
+        //Write Address
+        @(AWready);
+        AWaddr <= 32x00000000;
+        AWvalid <= 0;
+    }
+    //Write Data
+    {
+        @();
+        for (int i=0; i<burstLen; i++) //int? reg? var?
+        {
+            //Post data
+            Wdata <= data[i];
+            Wvalid <= 1;
+            //Assert last on last transfer
+            if (i==burstLen-1) { Wlast <= 1; }
+
+            //Wait for acknowledge and loop around for next transfer
+            @(Wready);
+        }
+        //Reset signals
+        Wdata <= 32x00000000;
+        Wvalid <= 0;
+        Wlast <= 0;
+    }
+    join;
+
+    Bready <= 1;
+
+    //Write Response
+    @(Bvalid);
+    Bready <= 0;
+}
+```
+
+
+<br>
+
+## AXI Bus
+
+```C++
+wire [4] burstLen;
+wire [32] addr;
+wire [32] data [8];
+
+wire transfer;
+reg addrDone;
+reg dataDone;
+reg sync;
+
+
+sequence@(Clk)
+{
+    sync <= 1;
+
+    @(transfer);
+
+    AWaddr <= addr;
+    AWvalid <= 1;
+    AWlen <= burstLen-1;
+
+    sync <= 0; //Signal to begin address and data
+
+    //Wait for address and data to complete
+    @(addrDone && dataDone);
+    sync <= 1;
+
+    Bready <= 1;
+
+    //Write Response
+    @(Bvalid);
+    Bready <= 0;
+}
+
+sequence@(Clk)
+{
+    addrDone <= 0;
+
+    @(!sync && AWready);
+
+    //Write Address
+    AWaddr <= 32x00000000;
+    AWvalid <= 0;
+
+    //Signal sync
+    addrDone <= 1;
+
+    //Wait for sync
+    @(sync);
+}
+
+sequence@(Clk)
+{
+    dataDone <= 0;
+
+    @(!sync);
+
+    //Write Data
+    for (int i=0; i<burstLen; i++)
+    {
+        //Post data
+        Wdata <= data[i];
+        Wvalid <= 1;
+        //Assert last on last transfer
+        if (i==burstLen-1) { Wlast <= 1; }
+
+        //Wait for acknowledge and loop around for next transfer
+        @(Wready);
+    }
+    //Reset signals
+    Wdata <= 32x00000000;
+    Wvalid <= 0;
+    Wlast <= 0;
+
+    //Signal sync
+    dataDone <= 1;
+
+    //Wait for sync
+    @(sync);
+}
+```
+
+
+</br>
+
+## State machine
+```C++
+sequence@(Clk) //Positive edge of Clk
+{
+State1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+    @(); //Wait for Clk pulse
+
+State2:
+    A <= 0;
+    B <= 1;
+
+    @(cond1) goto State1;
+    @(cond2) goto State4;
+
+State3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+    Q = 1; //Assign to 1 during this state
+
+    @(cond1) goto State1;
+    @(cond2) goto State2;
+    @(); //Default transition on next clock
+
+State4:
+    C <= 0;
+    E <= 1;
+}
+```
+
+
+<br>
+
+## State machine
+```C++
+sequence@(Clk) //Positive edge of Clk
+{
+@State1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+    goto State2; //Wait for Clk pulse
+
+@State2:
+    A <= 0;
+    B <= 1;
+
+    if (cond1) { goto State1; }
+    if (cond2) { goto State4; }
+
+@State3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+    Q = 1; //Assign to 1 during this state
+
+    goto State4; //Default transition on next clock. Must be placed due to overriding rule
+    if (cond1) { goto State1; }
+    if (cond2) { goto State2; }
+
+@State4
+    C <= 0;
+    E <= 1;
+
+    goto State1;
+}
+```
+
+
+</br>
+
+## State machine (Manual)
+```C++
+reg [3] state@(Clk);
+wire [3] nextState;
+
+state <= nextState;
+
+Q = 0;
+
+//Next state & Combinational
+switch (state)
+{
+0:
+    nextState = 1;
+
+1:
+    nextState = 2;
+
+2:
+    nextState = 2;
+    if (cond1) { nextState = 1; }
+    if (cond2) { nextState = 3; }
+
+3:
+    Q = 1; //Assign to 1 during this state
+
+    nextState = 4;
+    if (cond1) { nextState = 1; }
+    if (cond2) { nextState = 2; }
+
+4:
+    nextState = 1;
+}
+
+switch (nextState)
+{
+0:
+    //Nothing
+
+1:
+    A <= 1;
+    B <= 0;
+    C <= 0;
+    D <= 0;
+    E <= 0;
+
+2:
+    A <= 0;
+    B <= 1;
+
+3:
+    B <= 0;
+    C <= 1;
+    D <= 1;
+
+4:
+    C <= 0;
+    E <= 1;
+}
+```
+
+
+<br>
+
+## Sequences With Once/Loop/Exit?
+WIP
+
+
+
+<br>
+
+## Sequences
+
+```verilog
+sequence@(Clk)
+{
+    sig1 <= 0;
+    sig2 <= 0;
+
+    @(cond1);
+
+    once
+    {
+        sig1 <= sig1 + 1;
+    }
+    sig2 <= sig2 + 1;
+
+    @(cond2);
+}
+```
+
+
+<br>
+
+## Sequences
+
+```verilog
+sequence@(Clk)
+{
+Init:
+    A <= 0;
+    B <= 0;
+    C <= 0;
+
+    @(cond1);
+
+State1:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond2) goto Init,
+    @(cond3);
+
+State2:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond4) goto Init,
+    @(cond5) goto State1,
+    @(false);
+
+State3:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond6);
+}
+```
+
+```verilog
+sequence@(Clk)
+{
+Init:
+    A <= 0;
+    B <= 0;
+    C <= 0;
+
+    @(cond1);
+
+State1:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    if (cond2)
+    {
+        goto Init;
+    }
+    @(cond3); //What happens if omitted?
+
+State2:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    if (cond4) { goto Init; }
+    if (cond5) { goto State1; }
+    goto State2; //Overriding?
+
+State3:
+    A <= 1;
+    B <= 1;
+    C <= 1;
+
+    @(cond6);
+}
 ```
 

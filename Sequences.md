@@ -9,7 +9,7 @@ SequenceExample(
     out reg [4] A@(Clk) = 0,
     out reg [4] B@(Clk) = 9)
 {
-    seq(Clk)
+    @(Clk)
     {
         A <= 1;
         A <= 2;
@@ -22,7 +22,7 @@ SequenceExample(
 
         //parallel
         {
-            seq(clk)
+            @(clk)
             {
                 A <= 4;
                 A <= 5;
@@ -55,18 +55,18 @@ SequenceExample(
 
     counter <= counter+1;
 
-    seq(Clk)
+    @(Clk)
     {
         {A <= 1; B <= 1;}
 
         //Wait till counter reaches 3
-        @(counter==3);
+        wait(counter==3);
 
         //On the next clock
         {A<=0; C<=1;}
 
         //Execute when couter reaches 6
-        @(counter==6)
+        wait(counter==6)
         {
             B <= 0;
             C <= 0;
@@ -74,16 +74,23 @@ SequenceExample(
 
         A <= 1;
 
+        //Parallel
         {
             D <= D+1;
 
-            @(counter==11)
+            //Finishes second (after the condition is met)
+            @(Clk)
             {
-                D <= 0;
-                B <= 1;
+                //Execute when couter reaches 12
+                wait(counter==12)
+                {
+                    D <= 0;
+                    B <= 1;
+                }
             }
 
-            seq(Clk)
+            //Finishes first (after 3 clock cycles)
+            @(Clk)
             {
                 B <= 1;
                 {C <= 1; B <= 0;}
@@ -95,13 +102,13 @@ SequenceExample(
     }
 }
 
-//               __    __    __    __    __    __    __    __    __    __    __    __  
-//Clk     ______/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \_
-//counter |0    |1    |2    |3    |4    |5    |6    |7    |8    |9    |10   |11   |12  
-//A       |0    |1                |0                |1                            |0   
-//B       |0    |1                            |0          |1    |0          |1         
-//C       |0                      |1          |0                |1    |0               
-//D       |0                                              |1    |2    |3    |0         
+//               __    __    __    __    __    __    __    __    __    __    __    __    __  
+//Clk     ______/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \__/  \_
+//counter |0    |1    |2    |3    |4    |5    |6    |7    |8    |9    |10   |11   |12   |13  
+//A       |0    |1                |0                |1                                  |0   
+//B       |0    |1                            |0          |1    |0                |1         
+//C       |0                      |1          |0                |1    |0                     
+//D       |0                                              |1    |2    |3    |4    |0         
 
 ```
 
